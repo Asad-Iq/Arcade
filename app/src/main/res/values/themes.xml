@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Main app theme: no action bar, dark arcade window background -->
+    <style name="Theme.Arcade" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/arcade_bg</item>
+        <item name="android:statusBarColor">@color/arcade_bg</item>
+        <item name="android:navigationBarColor">@color/arcade_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Launch/splash theme: branded splash drawable while the WebView warms up -->
+    <style name="Theme.Arcade.Splash" parent="Theme.Arcade">
+        <item name="android:windowBackground">@drawable/splash</item>
+    </style>
+</resources>

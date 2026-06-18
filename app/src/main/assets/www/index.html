@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      var t = localStorage.getItem("theme") || "auto";
+      var eff = t === "auto"
+        ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+        : t;
+      document.documentElement.setAttribute("data-theme", eff);
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ARCADE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arcade" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <main class="arcade-home">
+    <div class="arcade-topbar">
+      <div class="arcade-brand">
+        <span class="dot">●</span>
+        <h1><span class="a-accent">A</span>RCADE</h1>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">☀</button>
+    </div>
+
+    <div class="arcade-tagline">eight classics · one cabinet</div>
+    <div class="insert-coin">▸ INSERT COIN — SELECT GAME ◂</div>
+
+    <div class="arcade-grid">
+
+      <a href="connect4.html" class="game-card-link" id="gc-connect4">
+        <div class="game-card-num">01</div>
+        <div class="game-card-preview">
+          <div class="gc-c4-grid">
+            <div class="gd r"></div><div class="gd r"></div><div class="gd y"></div><div class="gd"></div>
+            <div class="gd y"></div><div class="gd r"></div><div class="gd y"></div><div class="gd r"></div>
+            <div class="gd r"></div><div class="gd y"></div><div class="gd r"></div><div class="gd y"></div>
+          </div>
+        </div>
+        <div class="game-card-info">
+          <h3>Connect 4</h3>
+          <p>Drop discs, outsmart your opponent</p>
+          <span class="game-play-btn">PLAY →</span>
+        </div>
+      </a>
+
+      <a href="noughts-crosses.html" class="game-card-link" id="gc-ttt">
+        <div class="game-card-num">02</div>
+        <div class="game-card-preview">
+          <div class="gc-ttt-grid">
+            <span class="gx">✕</span><span></span><span class="go">○</span>
+            <span></span><span class="gx">✕</span><span></span>
+            <span class="go">○</span><span></span><span class="gx">✕</span>
+          </div>
+        </div>
+        <div class="game-card-info">
+          <h3>Noughts &amp; Crosses</h3>
+          <p>The timeless battle of X vs O</p>
+          <span class="game-play-btn">PLAY →</span>
+        </div>
+      </a>
+
+      <a href="hangman.html" class="game-card-link" id="gc-hangman">
+        <div class="game-card-num">03</div>
+        <div class="game-card-preview">
+          <svg viewBox="0 0 100 80" width="100" height="80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10" y1="76" x2="90" y2="76" stroke="#2a2a3d" stroke-width="3" stroke-linecap="round"/>
+            <line x1="28" y1="76" x2="28" y2="8"  stroke="#2a2a3d" stroke-width="3" stroke-linecap="round"/>
+            <line x1="28" y1="8"  x2="62" y2="8"  stroke="#2a2a3d" stroke-width="3" stroke-linecap="round"/>
+            <line x1="62" y1="8"  x2="62" y2="20" stroke="#2a2a3d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="62" cy="28" r="8" stroke="#ff2d55" stroke-width="2.5"/>
+            <line x1="62" y1="36" x2="62" y2="56" stroke="#ff2d55" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="62" y1="43" x2="52" y2="52" stroke="#ff2d55" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="62" y1="43" x2="72" y2="52" stroke="#ff2d55" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="62" y1="56" x2="53" y2="68" stroke="#ff2d55" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="62" y1="56" x2="71" y2="68" stroke="#ff2d55" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="game-card-info">
+          <h3>Hangman</h3>
+          <p>Guess the word before time runs out</p>
+          <span class="game-play-btn">PLAY →</span>
+        </div>
+      </a>
+
+      <a href="battleships.html" class="game-card-link" id="gc-battle">
+        <div class="game-card-num">04</div>
+        <div class="game-card-preview">
+          <div class="gc-sea-grid">
+            <div class="gs hit"></div><div class="gs"></div><div class="gs ship"></div><div class="gs ship"></div>
+            <div class="gs miss"></div><div class="gs"></div><div class="gs"></div><div class="gs"></div>
+            <div class="gs"></div><div class="gs ship"></div><div class="gs hit"></div><div class="gs"></div>
+            <div class="gs"></div><div class="gs"></div><div class="gs miss"></div><div class="gs"></div>
+          </div>
+        </div>
+        <div class="game-card-info">
+          <h3>Battleships</h3>
+          <p>Sink the fleet, rule the seas</p>
+          <span class="game-play-btn">PLAY →</span>
+        </div>
+      </a>
+
+      <a href="wordsearch.html" class="game-card-link" id="gc-wordsearch">
+        <div class="game-card-num">05</div>
+        <div class="game-card-preview">
+          <div class="gc-ws-grid">
+            <span class="hl">W</span><span class="hl">O</span><span class="hl">R</span><span class="hl">D</span>
+            <span>G</span><span>L</span><span>P</span><span>Z</span>
+            <span>F</span><span>S</span><span>E</span><span>T</span>
+            <span>Q</span><span>E</span><span>I</span><span>N</span>
+          </div>
+        </div>
+        <div class="game-card-info">
+          <h3>Word Search</h3>
+          <p>Hunt hidden words against the clock</p>
+          <span class="game-play-btn">PLAY →</span>
+        </div>
+      </a>
+
+      <a href="sudoku.html" class="game-card-link" id="gc-sudoku">
+        <div class="game-card-num">06</div>
+        <div class="game-card-preview">
+          <div class="gc-sk-grid">
+            <span>5</span><span class="dim">3</span><span>7</span>
+            <span class="dim">6</span><span>1</span><span class="dim">9</span>
+            <span>9</span><span class="dim">8</span><span>2</span>
+          </div>
+        </div>
+        <div class="game-card-info">
+          <h3>Sudoku</h3>
+          <p>Fill the grid, one logical step at a time</p>
+          <span class="game-play-btn">PLAY →</span>
+        </div>
+      </a>
+
+      <a href="chess.html" class="game-card-link" id="gc-chess">
+        <div class="game-card-num">07</div>
+        <div class="game-card-preview">
+          <div class="gc-ch-grid">
+            <div class="lt"></div><div class="dk wp">♞</div><div class="lt bp">♛</div><div class="dk"></div>
+            <div class="dk bp">♚</div><div class="lt"></div><div class="dk"></div><div class="lt wp">♔</div>
+            <div class="lt"></div><div class="dk wp">♜</div><div class="lt"></div><div class="dk"></div>
+            <div class="dk"></div><div class="lt"></div><div class="dk bp">♟</div><div class="lt"></div>
+          </div>
+        </div>
+        <div class="game-card-info">
+          <h3>Chess</h3>
+          <p>Outplay the engine or a friend</p>
+          <span class="game-play-btn">PLAY →</span>
+        </div>
+      </a>
+
+      <a href="reference-frame.html" class="game-card-link" id="gc-refframe">
+        <div class="game-card-num">08</div>
+        <div class="game-card-preview">
+          <div class="gc-rf-mini">
+            <div class="plat" style="left:0; width:32px;"></div>
+            <div class="plat" style="right:0; width:32px;"></div>
+            <div class="streak" style="right:8px; top:16px; width:18px;"></div>
+            <div class="streak" style="right:11px; top:30px; width:24px;"></div>
+            <div class="laser" style="left:44px;"></div>
+            <div class="particle" style="left:16px; bottom:14px;"></div>
+          </div>
+        </div>
+        <div class="game-card-info">
+          <h3>Reference Frame</h3>
+          <p>Bend spacetime to cross the accelerator</p>
+          <span class="game-play-btn">PLAY →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="arcade-foot">◂ ARCADE · BUILT BY ASAD IQBAL ▸</div>
+  </main>
+
+  <script>
+    // ── Theme toggle: cycle dark → light → auto, persisted in localStorage
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      var THEMES = ["dark", "light", "auto"];
+      var ICONS = { dark: "☾", light: "☀", auto: "◑" };
+
+      function effective(t) {
+        return t === "auto"
+          ? (window.matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark")
+          : t;
+      }
+      function apply(t) {
+        root.setAttribute("data-theme", effective(t));
+        localStorage.setItem("theme", t);
+        btn.textContent = ICONS[t];
+        btn.title = t + " mode";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", effective(t) === "light" ? "#f0f0f5" : "#0a0a0f");
+      }
+      btn.addEventListener("click", function () {
+        var cur = localStorage.getItem("theme") || "auto";
+        apply(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
+      });
+      var cur = localStorage.getItem("theme") || "auto";
+      btn.textContent = ICONS[cur] || "◑";
+      btn.title = cur + " mode";
+      window.matchMedia("(prefers-color-scheme:light)").addEventListener("change", function () {
+        if ((localStorage.getItem("theme") || "auto") === "auto") apply("auto");
+      });
+    })();
+  </script>
+</body>
+</html>
